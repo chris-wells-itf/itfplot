@@ -1,0 +1,376 @@
+# ============================================================
+# itfplot Design Tokens — v0.2
+# ============================================================
+# Single source of truth for ITF data visualisation identity.
+# Edit values here; every chart produced by itfplot will
+# update to match.
+#
+# Sources:
+#   - ITF Data Visualisation Guidelines (D03, RGB)
+#   - ITF Summit Branding Guidelines (Semantic Colour Palette)
+#   - ITF Excel Design Sandbox (current working spec)
+#
+# Maintained by: Chris Wells, ITF Design
+# ============================================================
+
+
+# ------------------------------------------------------------
+# SPACING
+# ------------------------------------------------------------
+# Values extracted from the ITF Data Visualisation Guidelines
+# redline overlay diagrams. All values in points.
+#
+# The three-tier system (6 / 12 / 18) underpins everything,
+# but the redlines reveal exact per-element spacing that
+# doesn't always fall neatly into tiers.
+
+spacing:
+  base_unit: 6             # points — atomic spacing increment
+  tiers:
+    small: 6               # pt — tight gaps
+    medium: 12             # pt — standard breathing room
+    large: 18              # pt — generous separation
+  bar_spacing: 0.10        # 10% of available width between bars/columns
+
+  # ---- Layout dimensions from redlines ----
+  frame_width: 462         # pt — total chart frame width
+
+  # Plot margins (outer edge of frame to content)
+  margins:
+    top: 6
+    right: 6               # 12 when no external legend
+    bottom: 12
+    left: 6
+
+  # Title stack — top to bottom
+  title_stack:
+    above_figure_marker: 6
+    figure_marker_to_title: 3
+    title_line_height: 24   # per line (title can wrap to 2 lines)
+    title_to_subtitle: 6
+    subtitle_to_legend: 12
+    legend_to_panel: 6
+
+  # Below the panel
+  below_panel:
+    panel_to_axis_labels: 6
+    axis_labels_to_axis_title: 3
+    axis_title_to_note_gap: 6     # gap before notes region
+    note_region_height: 12
+    below_notes: 12
+
+  # Panel internals
+  panel:
+    facet_gutter: 6         # horizontal gap between side-by-side panels
+
+  # Legend spacing
+  legend:
+    entry_spacing_horizontal: 24  # between legend entries (horizontal layout)
+    entry_spacing_vertical: 18    # between legend entries (vertical/right layout)
+
+
+# ------------------------------------------------------------
+# TYPOGRAPHY
+# ------------------------------------------------------------
+# Font: Noto Sans throughout.
+#
+# ggplot2 supports "plain", "bold", "italic", "bold.italic".
+# Brand "Light" weight maps to "plain" unless Noto Sans Light
+# is installed as a separate family (see family_light).
+
+typography:
+
+  family: "Noto Sans"
+  family_light: "Noto Sans Light"
+
+  # ---- Labels, Legends, Values ----
+  labels:
+    size: 7
+    face: "plain"
+    colour: "#4c5465"
+
+  # ---- Value axis step labels ----
+  axis_value:
+    size: 7
+    face: "plain"
+    colour: "#4c5465"
+
+  # ---- Individual graph title (facet/panel title) ----
+  graph_title:
+    size: 7
+    face: "bold"
+    colour: "#1b3c80"
+
+  # ---- Category labels ----
+  axis_category:
+    size: 7
+    face: "plain"
+    colour: "#4c5465"
+
+  # ---- Figure sub-title ----
+  subtitle:
+    size: 7
+    face: "plain"
+    colour: "#6f7685"
+
+  # ---- Figure marker (e.g. "Figure 22") ----
+  figure_marker:
+    size: 7
+    face: "plain"
+    colour: "#6f7685"
+
+  # ---- Callout (data value annotations) ----
+  callout:
+    size: 9
+    face: "plain"
+    colour: "#1b3c80"
+
+  # ---- Axis label / axis title ----
+  axis_title:
+    size: 9
+    face: "plain"
+    colour: "#4c5465"
+
+  # ---- Data label - title (bold variant) ----
+  data_label_title:
+    size: 9
+    face: "bold"
+    colour: "#000000"
+
+  # ---- Data label - body ----
+  data_label_body:
+    size: 7
+    face: "plain"
+    colour: "#000000"
+
+  # ---- Note / source line ----
+  note:
+    size: 7
+    face: "plain"
+    colour: "#6f7685"
+
+
+# ------------------------------------------------------------
+# COLOURS
+# ------------------------------------------------------------
+
+colours:
+
+  # ---- Typographic element colours ----
+  text:
+    chart_title: "#000000"
+    sub_graph_title: "#000000"
+    subtitle: "#6f7685"
+    sources: "#6f7685"
+    labels_legends_values: "#4c5465"
+    callout: "#000000"
+    note: "#6f7685"
+
+  # ---- Linear element colours ----
+  linear:
+    axis_baseline: "#8f95a1"
+    axis: "#e7e9ee"
+    callout_connector: "#8f95a1"
+
+  # ---- Area element colours ----
+  area:
+    figure_canvas: "#f5f7fa"
+    stripes: "#e7e9ee"
+    data_default: "#e7e9ee"
+    data_subordinated: "#e7e9ee"
+
+  # ---- Highlight palette (qualitative data series) ----
+  highlights:
+    - name: "highlight_1"
+      hex: "#2e6ae7"
+    - name: "highlight_2"
+      hex: "#ffbf00"
+    - name: "highlight_3"
+      hex: "#008f00"
+    - name: "highlight_4"
+      hex: "#d02a39"
+    - name: "highlight_5"
+      hex: "#f66d00"
+    - name: "highlight_6"
+      hex: "#00b3c0"
+    - name: "highlight_7"
+      hex: "#a83eb7"
+
+  # ---- Flat qualitative sequence (convenience shorthand) ----
+  qualitative:
+    - "#2e6ae7"
+    - "#ffbf00"
+    - "#008f00"
+    - "#d02a39"
+    - "#f66d00"
+    - "#00b3c0"
+    - "#a83eb7"
+
+  # ---- Neutral palette (canonical) ----
+  neutrals:
+    neutral_110: "#0b1529"           # near-black / dark mode bg
+    neutral_120: "#1e2738"           # dark mode panel bg
+    neutral_130: "#424d5c"
+    neutral_140: "#5c6575"
+    neutral_150: "#6f7685"
+    neutral_160: "#8f95a1"
+    neutral_170: "#b1b5bd"
+    neutral_180: "#c7cad0"
+    neutral_190: "#d5d8dc"
+    neutral_200: "#e7e9ee"
+    neutral_210: "#f5f7fa"           # lightest — figure canvas
+
+  # ---- Semantic palette (from Summit branding guidelines) ----
+  semantic:
+    blue:   "#0843BE"
+    green:  "#008F00"
+    yellow: "#FFBF00"
+    red:    "#D02A39"
+
+
+# ------------------------------------------------------------
+# TRANSPARENCY
+# ------------------------------------------------------------
+# Pre-defined opacity levels for layered charts.
+# In R these become alpha values (divide by 100).
+
+transparency:
+  levels:
+    - 100
+    - 90
+    - 83
+    - 74
+    - 66
+    - 59
+    - 52
+    - 46
+    - 40
+    - 33
+    - 28
+    - 22
+    - 15
+    - 9
+    - 4
+
+
+# ------------------------------------------------------------
+# LINES
+# ------------------------------------------------------------
+
+lines:
+
+  baseline:
+    colour: "#0b1529"
+    alpha: 0.91
+    linewidth: 0.5
+
+  axis:
+    colour: "#e7e9ee"
+    linewidth: 0.5
+
+  gridline:
+    colour: "#e7e9ee"
+    linewidth: 0.3
+
+  data_line:
+    linewidth: 1.0
+
+  callout_connector:
+    colour: "#8f95a1"
+    linewidth: 0.5
+
+  ticks:
+    length: 4
+    linewidth: 0.3
+
+  weight_options:
+    - 0.5
+    - 1.0
+    - 2.0
+    - 4.0
+    - 8.0
+
+
+# ------------------------------------------------------------
+# CHART PROFILES
+# ------------------------------------------------------------
+
+profiles:
+
+  bar:
+    gridlines:
+      show_x: false
+      show_y: true
+    bar_width: 0.7
+    bar_spacing: 0.10
+
+  stacked_bar:
+    gridlines:
+      show_x: false
+      show_y: true
+    bar_width: 0.7
+    bar_spacing: 0.10
+
+  time_series:
+    gridlines:
+      show_x: false
+      show_y: true
+    line_styles:
+      - "solid"
+      - "longdash"
+      - "dashed"
+      - "dotdash"
+      - "dotted"
+      - "twodash"
+
+  area:
+    gridlines:
+      show_x: false
+      show_y: true
+    alpha: 0.85
+
+  scatter:
+    gridlines:
+      show_x: true
+      show_y: true
+    point_size: 2.5
+    point_shape: 16
+
+
+# ------------------------------------------------------------
+# EXPORT
+# ------------------------------------------------------------
+
+export:
+
+  chart_width: 163
+  chart_height: 100
+
+  frame_sizes:
+    portrait:     { width: 174, height: 203 }
+    square:       { width: 174, height: 174 }
+    landscape_l:  { width: 174, height: 144 }
+    landscape_m:  { width: 174, height: 113 }
+    landscape_s:  { width: 174, height: 85 }
+    landscape_xs: { width: 174, height: 55 }
+
+  dpi: 300
+  device: "png"
+  bg: "#FFFFFF"
+
+
+# ------------------------------------------------------------
+# CUSTOM ELEMENTS (Phase 2)
+# ------------------------------------------------------------
+
+custom_elements:
+
+  source_line:
+    enabled: true
+    prefix: "Source: "
+    typography: "note"
+
+  figure_number:
+    enabled: true
+    prefix: "Figure "
+    typography: "figure_marker"
