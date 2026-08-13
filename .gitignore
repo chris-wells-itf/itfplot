@@ -39,8 +39,11 @@ vignettes/*.pdf
 # R Environment Variables
 .Renviron
 
-# pkgdown site
-docs/
+# pkgdown site (generated output, not project docs)
+docs/reference/
+docs/articles/
+docs/sitemap.xml
+docs/pkgdown.yml
 
 # translation temp files
 po/*~
